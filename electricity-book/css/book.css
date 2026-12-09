@@ -477,3 +477,33 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------------- 試讀版：鎖定標籤與完整版介紹頁 ---------------- */
+.toc-lock, .ll-lock, .ll-free { font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.toc-lock, .ll-lock { color: var(--ink-2); border: 1.2px solid var(--line-2, var(--line)); background: var(--sheet); }
+.toc-lock::before, .ll-lock::before { content: "🔒︎ "; font-size: 11px; }
+.ll-free { color: var(--pen); border: 1.2px solid var(--pen); background: var(--pen-soft); }
+.ll-item { grid-template-columns: 56px minmax(0, 1fr) auto auto; }
+.ll-item.is-cur { background: var(--pen-soft); }
+.trial-note { font-size: 15px; line-height: 1.7; color: var(--ink-2); background: var(--pen-soft); border-left: 3px solid var(--pen); padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 0; }
+.trial-note a { color: var(--pen); font-weight: 700; }
+.upsell { display: grid; gap: 22px; }
+.upsell .h1 { font-size: clamp(38px, 5.6vw, 58px); font-weight: 900; letter-spacing: 0.03em; }
+.upsell-lead { font-size: 17px; line-height: 1.8; color: var(--ink-2); margin: 0; max-width: 46em; }
+.upsell-card { border: 1.5px dashed var(--pen); border-radius: 12px; padding: 18px 22px; display: grid; gap: 6px; max-width: 46em; }
+.upsell-k { font-family: var(--font-hand); color: var(--pen); font-size: 16px; margin: 8px 0 0; }
+.upsell-k:first-child { margin-top: 0; }
+.upsell-big, .upsell-fig { margin: 0; font-size: 16px; line-height: 1.8; }
+.upsell-goals { margin: 0; padding-left: 1.3em; line-height: 1.8; }
+.upsell-what { display: grid; gap: 14px; }
+.upsell-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.upsell-list li { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; }
+.upsell-list b { font-family: var(--font-display); font-size: 17px; }
+.upsell-list span { font-size: 14.5px; color: var(--ink-2); line-height: 1.7; }
+.upsell-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn.big { padding: 14px 28px; font-size: 17px; }
+.upsell-teacher { font-size: 14px; color: var(--ink-3); margin: 0; }
+@media (max-width: 640px) {
+  .ll-item { grid-template-columns: 44px minmax(0, 1fr) auto; }
+  .ll-item .ll-seal { display: none; }
+}

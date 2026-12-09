@@ -9,6 +9,9 @@
     "test:flow": "node flow.cjs"
   },
   "devDependencies": {
-    "esbuild": "0.24.0"
+    "esbuild": "^0.24.0"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
   }
 }

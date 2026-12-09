@@ -2,6 +2,7 @@
 import { LESSONS } from './lessons/index.js';
 import { mountHero } from './hero.js';
 import { renderReview } from './review.js';
+import { IS_TRIAL, BUY_URL } from './edition.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -46,7 +47,7 @@ function renderToc() {
   const s = store.data.stamps;
   $('#toc-list').innerHTML = `
     <li><a href="#home"><span class="toc-n">封面</span><span class="toc-t">怎麼使用這本書</span></a></li>
-    ${LESSONS.map((L) => `<li><a href="#lesson-${L.num}"><span class="toc-n">第 ${L.num} 課</span><span class="toc-t">${L.title}</span>${s[L.num] ? '<span class="toc-seal" title="已過關">過關</span>' : ''}</a></li>`).join('')}
+    ${LESSONS.map((L) => `<li><a href="#lesson-${L.num}"><span class="toc-n">第 ${L.num} 課</span><span class="toc-t">${L.title}</span>${L.locked ? '<span class="toc-lock" title="收錄在完整版">完整版</span>' : ''}${s[L.num] ? '<span class="toc-seal" title="已過關">過關</span>' : ''}</a></li>`).join('')}
     <li><a href="#review"><span class="toc-n">書末</span><span class="toc-t">總複習・公式・名詞</span></a></li>`;
 }
 function openToc() { renderToc(); toc.hidden = false; tocBtn.setAttribute('aria-expanded', 'true'); requestAnimationFrame(() => toc.classList.add('open')); $('#toc-list a')?.focus({ preventScroll: true }); }
@@ -188,8 +189,9 @@ function mountHome() {
         <p class="cover-sub">七堂課，從一顆電子，一路走到家裡的插座。每一張圖都會從紙上立起來，你可以轉動它、按開關、拉滑桿，親眼看電子怎麼跑。</p>
         <div class="cover-cta">
           <a class="btn primary" href="#lesson-${last || 1}">${last ? `繼續第 ${last} 課` : '從第 1 課開始'}</a>
-          <a class="btn ghost" href="#review">先看公式總表</a>
+          ${IS_TRIAL ? '<a class="btn ghost" href="#review">看看完整版有什麼</a>' : '<a class="btn ghost" href="#review">先看公式總表</a>'}
         </div>
+        ${IS_TRIAL ? `<p class="trial-note"><b>試讀版</b>：第 1、2 課免費完整開放。第 3～7 課和書末總複習收錄在<a href="${BUY_URL}" target="_blank" rel="noopener">完整版</a>。</p>` : ''}
         <p class="cover-progress">${got ? `你已經拿到 <b>${got}</b> / 7 個過關印章。` : '每一課完成挑戰，就能蓋一個「過關」印章。'}</p>
       </div>
       <figure class="plate hero-plate">
@@ -216,7 +218,7 @@ function mountHome() {
         <li><a class="ll-item" href="#lesson-${L.num}">
           <span class="ll-n">${L.num}</span>
           <span class="ll-body"><span class="ll-t">${L.title}<span class="ll-en">${L.en}</span></span><span class="ll-d">${L.short}</span></span>
-          ${s[L.num] ? '<span class="ll-seal">過關</span>' : ''}
+          ${L.locked ? '<span class="ll-lock">完整版</span>' : (IS_TRIAL ? '<span class="ll-free">免費試讀</span>' : '')}${s[L.num] ? '<span class="ll-seal">過關</span>' : ''}
         </a></li>`).join('')}
         <li><a class="ll-item ll-back" href="#review"><span class="ll-n">書末</span><span class="ll-body"><span class="ll-t">總複習<span class="ll-en">Review</span></span><span class="ll-d">公式總表、名詞索引（中英對照）、綜合測驗、給老師和家長的說明。</span></span></a></li>
       </ol>
@@ -229,11 +231,64 @@ function mountHome() {
 
 /* ---------------- 總複習 ---------------- */
 function mountReview() {
+  if (IS_TRIAL) return mountUpsell(null);
   view.innerHTML = `<div class="sheet review">${renderReview(LESSONS)}</div>`;
   const qs = LESSONS.flatMap((L) => L.quiz.slice(0, 2).map((q) => ({ ...q, q: `<span class="qz-tag">第 ${L.num} 課</span>${q.q}` })));
   const root = $('#review-quiz');
   root.innerHTML = quizHTML(qs, 'review');
   bindQuiz(root, qs);
+  return { dispose() {} };
+}
+
+/* ---------------- 試讀版：完整版介紹頁 ---------------- */
+// L = 被鎖住的那一課；null = 書末總複習
+function mountUpsell(L) {
+  const s = store.data.stamps;
+  const head = L
+    ? `<p class="eyebrow">第 ${L.num} 課・${L.en}</p>
+      <h1 class="h1">${L.title}</h1>
+      <p class="upsell-lead">這一課收錄在<b>完整版</b>。試讀版開放第 1、2 課，你可以先玩過，喜歡再升級。</p>
+      <div class="upsell-card">
+        <p class="upsell-k">這一課的大概念</p>
+        <p class="upsell-big">${L.bigIdea}</p>
+        <p class="upsell-k">學完你會</p>
+        <ul class="upsell-goals">${L.goals.map((g) => `<li>${g}</li>`).join('')}</ul>
+        <p class="upsell-k">可以操作的立體圖</p>
+        <p class="upsell-fig">${L.figTitle}</p>
+      </div>`
+    : `<p class="eyebrow">書末・Review</p>
+      <h1 class="h1">總複習</h1>
+      <p class="upsell-lead">公式總表、名詞索引（中英對照）、七課綜合測驗和給老師家長的說明，收錄在<b>完整版</b>。</p>`;
+  view.innerHTML = `
+  <div class="sheet upsell">
+    ${head}
+    <section class="upsell-what">
+      <h2 class="h2">完整版有什麼</h2>
+      <ul class="upsell-list">
+        <li><b>七堂課全部開放</b><span>電荷、電流、電壓、電阻、串並聯、電功率與電費、家庭用電安全。</span></li>
+        <li><b>七張可以操作的 3D 立體圖</b><span>轉動、按開關、拖滑桿、放探棒，每一課都有挑戰關卡和過關印章。</span></li>
+        <li><b>名詞小卡、小測驗、重點整理</b><span>每課都有，名詞附英文，國中理化和 IGCSE／GCSE 都適用。</span></li>
+        <li><b>書末總複習</b><span>公式總表、名詞索引、綜合測驗，考前一頁複習完。</span></li>
+        <li><b>一個檔案，下載就能用</b><span>電腦、平板都能開，不用註冊帳號，不用裝 App。</span></li>
+      </ul>
+      <div class="upsell-cta">
+        <a class="btn primary big" href="${BUY_URL}" target="_blank" rel="noopener">取得完整版</a>
+        <a class="btn ghost" href="#lesson-1">先玩免費的第 1 課</a>
+      </div>
+      <p class="upsell-teacher">老師或補習班想在課堂上投影使用，完整版頁面上有教師授權方案。</p>
+    </section>
+    <section class="lesson-list">
+      <h2 class="h2">七堂課</h2>
+      <ol class="ll">
+        ${LESSONS.map((x) => `
+        <li><a class="ll-item${L && x.num === L.num ? ' is-cur' : ''}" href="#lesson-${x.num}">
+          <span class="ll-n">${x.num}</span>
+          <span class="ll-body"><span class="ll-t">${x.title}<span class="ll-en">${x.en}</span></span><span class="ll-d">${x.short}</span></span>
+          ${x.locked ? '<span class="ll-lock">完整版</span>' : '<span class="ll-free">免費試讀</span>'}${s[x.num] ? '<span class="ll-seal">過關</span>' : ''}
+        </a></li>`).join('')}
+      </ol>
+    </section>
+  </div>`;
   return { dispose() {} };
 }
 
@@ -465,7 +520,7 @@ function route() {
   try { current?.dispose(); } catch (err) { console.error(err); }
   current = null;
   let n = 0;
-  if (/^lesson-[1-7]$/.test(h)) { n = +h.slice(7); current = mountLesson(LESSONS[n - 1]); document.title = `第 ${n} 課 ${LESSONS[n - 1].title}・電學立體書`; }
+  if (/^lesson-[1-7]$/.test(h)) { n = +h.slice(7); current = LESSONS[n - 1].locked ? mountUpsell(LESSONS[n - 1]) : mountLesson(LESSONS[n - 1]); document.title = `第 ${n} 課 ${LESSONS[n - 1].title}・電學立體書`; }
   else if (h === 'review') { current = mountReview(); document.title = '總複習・電學立體書'; }
   else { current = mountHome(); document.title = '電學立體書'; }
   updateHeader(n);

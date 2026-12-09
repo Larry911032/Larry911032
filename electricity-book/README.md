@@ -14,6 +14,13 @@
 
 每一課都照同樣的流程：**先猜猜看 → 看示範 → 翻開答案 → 動手試 → 挑戰過關（蓋印章）**，接著是課文、名詞小卡（附英文）、小測驗和重點整理。書末有公式總表、名詞索引、綜合測驗和給老師家長的說明。
 
+## 試讀版與完整版
+
+- **公開網站（index.html）是試讀版**：第 1、2 課完整開放，第 3～7 課和書末只顯示介紹，按鈕連到購買頁（網址在 `js/edition.js` 的 `BUY_URL`）。試讀版載入的是打包好的 `trial.js`，裡面不含第 3～7 課的內容。
+- **完整版**是單一 HTML 檔，three.js 已內嵌，下載後雙擊就能開，不需要網路也能跑 3D。只在本機產生（`tools/dist/`），不會推上 GitHub。
+- 改完原始碼後重新打包：`cd tools && npm install && node build.mjs`，會更新 `trial.js`、`index.html`，並產生 `tools/dist/電學立體書-完整版.html`。
+- 開發時用 `dev.html`（打包時產生，不推上 GitHub），它直接載入 `js/` 的原始碼。
+
 ## 怎麼打開
 
 程式用到 JavaScript 模組，直接雙擊 `index.html` 會被瀏覽器擋下來，要用網頁伺服器開：
@@ -21,7 +28,7 @@
 ```bash
 cd electricity-book
 python3 -m http.server 8000
-# 然後打開 http://localhost:8000
+# 然後打開 http://localhost:8000/dev.html（完整原始碼）或 http://localhost:8000（試讀版）
 ```
 
 也可以在 GitHub 的 Settings → Pages 開啟 GitHub Pages，用網址直接分享給學生。
