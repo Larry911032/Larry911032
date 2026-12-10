@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- 光學立體書（完整版，直接載入 js/ 原始碼）。之後拆試讀版時，比照 electricity-book 改成 dev.template.html ＋ tools/build.mjs。 -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>光學立體書</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="光學立體書：可以轉鏡子、推蠟燭的 3D 光學課本">
+<meta property="og:description" content="國中理化、IGCSE／GCSE Light。六堂課從影子講到彩虹和眼睛，每張圖都能轉動和操作，親眼看光怎麼走。">
+<meta property="og:image" content="https://larry911032.github.io/Larry911032/optics-book/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://larry911032.github.io/Larry911032/optics-book/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="國中理化與 IGCSE／GCSE 光學的互動立體書：六堂課從光的直線傳播、平面鏡、折射與全反射、透鏡成像、眼睛與視力矯正講到色散與顏色，每張圖都可以轉動和操作。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap">
+<link rel="stylesheet" href="css/book.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<a class="skip" href="#view">跳到內容</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#home" aria-label="光學立體書・回到封面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c2.2 2.6 3.3 5.8 3.3 9.5s-1.1 6.9-3.3 9.5c-2.2-2.6-3.3-5.8-3.3-9.5S9.8 5.1 12 2.5z"/><path d="M1.5 12h6M16.5 12h6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>光學立體書</span></a>
+    <nav class="pill" id="pill" aria-label="課次">
+      <button type="button" class="pill-arrow" id="pill-prev" aria-label="上一頁"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+      <a class="pill-main" id="pill-main" href="#toc" aria-label="打開目錄"></a>
+      <button type="button" class="pill-arrow" id="pill-next" aria-label="下一頁"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+    </nav>
+    <div class="tools">
+      <button type="button" class="tbtn" id="btn-read" aria-pressed="false" title="用語音朗讀這一頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg><span class="lab">朗讀</span></button>
+      <button type="button" class="tbtn" id="btn-toc" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h11" fill="none"/></svg><span class="lab">目錄</span></button>
+      <button type="button" class="tbtn" id="btn-theme" aria-pressed="false" title="切換白天／夜間"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="lab">夜間</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="toc" hidden>
+  <nav class="drawer-panel" aria-label="目錄">
+    <div class="drawer-head"><p class="drawer-title">目錄</p><button type="button" class="tbtn" id="toc-close">關閉</button></div>
+    <ol class="toc-list" id="toc-list"></ol>
+  </nav>
+</div>
+
+<main id="view" tabindex="-1"></main>
+
+<footer class="foot">
+  <p>光學立體書・給正在學光學的你。立體圖用的是教學用的簡化模型（例如薄透鏡近似），真實的光學儀器會更複雜。</p>
+  <p>靈感來自 Techartist 的互動物理書《Every Joule》。</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+tools/node_modules/
+tools/vendor/
+tools/shots/
+tools/dist/

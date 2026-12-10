@@ -1,0 +1,7 @@
+{
+  "name": "optics-book-tools",
+  "private": true,
+  "description": "光學立體書的測試工具（之後拆試讀版時再加 esbuild 打包）",
+  "scripts": { "vendor": "bash fetch-vendor.sh" },
+  "devDependencies": { "three": "0.160.0" }
+}
