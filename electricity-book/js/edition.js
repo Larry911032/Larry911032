@@ -6,4 +6,4 @@ export const EDITION = typeof __EDITION__ !== 'undefined' ? __EDITION__ : 'full'
 export const IS_TRIAL = EDITION === 'trial';
 
 // 試讀版「取得完整版」按鈕要連到的地方（Portaly 商品頁建好後，換成商品的網址）
-export const BUY_URL = 'https://portaly.cc/aijobkit';
+export const BUY_URL = 'https://portaly.cc/aijobkit/product/u3vExTmDuyxs1dnj8n08';
